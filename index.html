@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interview Question Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Interview Question Generator</h1>
+    <p>Enter any job title to instantly generate three thoughtful, role-specific interview questions powered by AI.</p>
+  </header>
+
+  <div class="card">
+
+    <!--
+      API KEY INPUT
+      The key is entered at runtime and never stored — it stays only in memory
+      for the duration of the page session. This avoids hardcoding secrets in
+      source code, which would be a security risk.
+    -->
+    <details class="api-section" id="apiDetails">
+      <summary>API Key (required)</summary>
+      <div class="api-key-wrapper">
+        <label for="apiKey">Gemini  API Key</label>
+        <input
+          type="password"
+          id="apiKey"
+          placeholder="sk-ant-..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </div>
+    </details>
+
+    <hr class="divider" />
+
+    <!-- JOB TITLE INPUT -->
+    <label for="jobTitle">Job Title</label>
+    <input
+      type="text"
+      id="jobTitle"
+      placeholder="e.g. Customer Success Manager"
+      autocomplete="off"
+    />
+
+    <!-- SUBMIT BUTTON -->
+    <button class="btn" id="generateBtn" onclick="generateQuestions()">
+      Generate Questions
+    </button>
+
+    <!-- ERROR DISPLAY -->
+    <div class="error-msg" id="errorMsg"></div>
+
+    <!-- LOADING INDICATOR -->
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <span>Generating questions…</span>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="results" id="results">
+      <hr class="divider" />
+      <p class="results-header" id="resultsHeader"></p>
+      <div id="questionsList"></div>
+    </div>
+
+    <p class="note">
+      Your API key is used only in your browser and is never stored or sent anywhere other than Gemini's API.
+    </p>
+  </div>
+
+  <script src="js/main.js" defer></script>
+
+</body>
+</html>
